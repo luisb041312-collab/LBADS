@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aplica para trabajar con Luis Barrios</title>
-  <meta name="description" content="Cuéntame de tu negocio en 2 minutos y agenda una llamada conmigo. Adquisición de clientes con Meta Ads." />
+  <title>Agenda tu diagnóstico · LB Ads</title>
+  <meta name="description" content="Responde 3 preguntas y agenda tu diagnóstico de adquisición comercial con LB Ads." />
   <meta name="robots" content="noindex" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" />
 
-  <link rel="stylesheet" href="styles.css?v=20261108f" />
+  <link rel="stylesheet" href="styles.css?v=20261113" />
   <noscript><style>.fstep { position: static; opacity: 1; visibility: visible; transform: none; grid-area: auto; }</style></noscript>
   <link rel="icon" type="image/png" href="assets/img/favicon.png" />
 </head>
@@ -32,24 +32,12 @@
   <main class="funnel" id="funnel" data-funnel>
     <div class="funnel-mesh" aria-hidden="true"></div>
 
-    <!-- Paso 0 — Intro -->
-    <section class="fstep is-active" data-step="intro">
+    <!-- Pregunta 1 — el negocio (para investigarlo antes de la llamada) -->
+    <section class="fstep is-active" data-step="negocio">
       <div class="fstep-inner">
-        <p class="kicker"><span class="kicker-dot"></span>Aplicación · 2 minutos</p>
-        <h1 class="fstep-title">Cuéntame de <em>tu negocio</em>.</h1>
-        <p class="fstep-sub">Solo trabajamos con un número limitado de negocios cada mes. Completa estas 7 preguntas para saber si tu negocio es un buen candidato para trabajar con <em>LB</em>.</p>
-        <button class="btn btn-primary btn-lg" data-next>Empezar</button>
-        <p class="fstep-hint">o pulsa <kbd>Enter</kbd></p>
-      </div>
-    </section>
-
-    <!-- ===== Información del negocio ===== -->
-
-    <!-- Paso 1 — Nombre -->
-    <section class="fstep" data-step="nombre">
-      <div class="fstep-inner">
-        <p class="fstep-q">1 → ¿Cuál es tu nombre completo?</p>
-        <input class="finput" type="text" name="nombre" placeholder="Nombre y apellido" autocomplete="name" required />
+        <p class="kicker"><span class="kicker-dot"></span>3 preguntas y eliges tu horario</p>
+        <p class="fstep-q">1 → ¿Qué vende tu negocio y cuál es su Instagram?</p>
+        <input class="finput" type="text" name="negocio" placeholder="Ej.: clínica estética · @clinicanorte" autocomplete="off" required />
         <div class="fstep-actions">
           <button class="btn btn-primary" data-next>Continuar</button>
           <p class="fstep-hint">pulsa <kbd>Enter</kbd> ↵</p>
@@ -57,119 +45,59 @@
       </div>
     </section>
 
-    <!-- Paso 2 — Tipo de negocio -->
-    <section class="fstep" data-step="tipo">
+    <!-- Pregunta 2 — el problema -->
+    <section class="fstep" data-step="problema">
       <div class="fstep-inner">
-        <p class="fstep-q">2 → ¿Qué tipo de negocio tienes?</p>
-        <div class="foptions" role="group" aria-label="Tipo de negocio">
-          <button class="foption" data-value="Marca de ropa o boutique"><span>A</span><span class="foption-txt">Marca de ropa o boutique</span></button>
-          <button class="foption" data-value="Joyería o accesorios"><span>B</span><span class="foption-txt">Joyería o accesorios</span></button>
-          <button class="foption" data-value="Cosmética o belleza"><span>C</span><span class="foption-txt">Cosmética o belleza</span></button>
-          <button class="foption" data-value="Otro tipo de negocio" data-other><span>D</span><span class="foption-txt">Otro tipo de negocio</span></button>
-        </div>
-        <!-- Solo aparece al elegir «Otro»: es obligatorio contar de qué es el negocio -->
-        <div class="fother" data-other-box hidden>
-          <label class="fstep-note" for="tipo_otro">¿De qué es tu negocio, específicamente?</label>
-          <input class="finput" id="tipo_otro" type="text" name="tipo_otro" placeholder="Ej.: tienda de zapatos, óptica, mueblería…" autocomplete="off" />
-          <div class="fstep-actions">
-            <button class="btn btn-primary" data-next>Continuar</button>
-            <p class="fstep-hint">pulsa <kbd>Enter</kbd> ↵</p>
-          </div>
+        <p class="fstep-q">2 → ¿Qué es lo que más te está frenando hoy?</p>
+        <div class="foptions" role="group" aria-label="Problema principal">
+          <button class="foption" data-value="Me escriben pocas personas"><span>A</span><span class="foption-txt">Me escriben pocas personas</span></button>
+          <button class="foption" data-value="Me escriben, pero casi no compran"><span>B</span><span class="foption-txt">Me escriben, pero casi no compran</span></button>
+          <button class="foption" data-value="Pauto y no sé si está funcionando"><span>C</span><span class="foption-txt">Pauto y no sé si está funcionando</span></button>
+          <button class="foption" data-value="Todavía no hago publicidad"><span>D</span><span class="foption-txt">Todavía no hago publicidad</span></button>
         </div>
       </div>
     </section>
 
-    <!-- Paso 3 — Etapa del negocio -->
-    <section class="fstep" data-step="etapa">
-      <div class="fstep-inner">
-        <p class="fstep-q">3 → ¿En qué etapa se encuentra actualmente tu negocio?</p>
-        <div class="foptions" role="group" aria-label="Etapa del negocio">
-          <button class="foption" data-value="Estoy preparando mi negocio y todavía no he comenzado a vender"><span>A</span><span class="foption-txt">Estoy preparando mi negocio y todavía no he comenzado a vender</span></button>
-          <button class="foption" data-value="Estoy comenzando a vender, pero todavía no tengo ventas constantes"><span>B</span><span class="foption-txt">Estoy comenzando a vender, pero todavía no tengo ventas constantes</span></button>
-          <button class="foption" data-value="Ya tengo ventas constantes y quiero crecer"><span>C</span><span class="foption-txt">Ya tengo ventas constantes y quiero crecer</span></button>
-          <button class="foption" data-value="Tengo un negocio establecido y quiero escalarlo"><span>D</span><span class="foption-txt">Tengo un negocio establecido y quiero escalarlo</span></button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Paso 4 — Quién atiende -->
-    <section class="fstep" data-step="responde">
-      <div class="fstep-inner">
-        <p class="fstep-q">4 → ¿Quién se encarga actualmente de responder los mensajes y atender a tus potenciales compradores?</p>
-        <div class="foptions" role="group" aria-label="Quién atiende a los compradores">
-          <button class="foption" data-value="Tengo un equipo comercial encargado de atender y cerrar ventas"><span>A</span><span class="foption-txt">Tengo un equipo comercial encargado de atender y cerrar ventas</span></button>
-          <button class="foption" data-value="Tengo un asesor o vendedor encargado"><span>B</span><span class="foption-txt">Tengo un asesor o vendedor encargado</span></button>
-          <button class="foption" data-value="Yo mismo respondo y atiendo a los clientes"><span>C</span><span class="foption-txt">Yo mismo respondo y atiendo a los clientes</span></button>
-          <button class="foption" data-value="La persona encargada de redes sociales también responde los mensajes"><span>D</span><span class="foption-txt">La persona encargada de redes sociales también responde los mensajes</span></button>
-          <button class="foption" data-value="No tengo una persona encargada de manera fija"><span>E</span><span class="foption-txt">No tengo una persona encargada de manera fija</span></button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Paso 5 — Presupuesto (FILTRO: «No» no puede agendar) -->
+    <!-- Pregunta 3 — presupuesto, con el precio a la vista -->
     <section class="fstep" data-step="presupuesto">
       <div class="fstep-inner">
-        <p class="fstep-q">5 → ¿Cuentas con un presupuesto mensual de entre $3.000.000 y $4.000.000 COP para invertir en el crecimiento de tu negocio?</p>
-        <p class="fstep-note">Este presupuesto nos permite cubrir nuestros servicios y la inversión publicitaria necesaria para implementar la estrategia, probar diferentes anuncios y optimizar las campañas de manera continua.</p>
-        <div class="foptions" role="group" aria-label="Presupuesto mensual">
-          <button class="foption" data-value="Sí, cuento con ese presupuesto o más"><span>A</span><span class="foption-txt">Sí, cuento con ese presupuesto o más</span></button>
-          <button class="foption" data-value="No, por el momento no cuento con ese presupuesto" data-reject><span>B</span><span class="foption-txt">No, por el momento no cuento con ese presupuesto</span></button>
+        <p class="fstep-q">3 → ¿Cuánto puedes invertir al mes en publicidad?</p>
+        <div class="foptions" role="group" aria-label="Presupuesto de publicidad">
+          <button class="foption" data-value="Menos de $1.500.000"><span>A</span><span class="foption-txt">Menos de $1.500.000</span></button>
+          <button class="foption" data-value="$1.500.000 – $3.000.000"><span>B</span><span class="foption-txt">$1.500.000 – $3.000.000</span></button>
+          <button class="foption" data-value="Más de $3.000.000"><span>C</span><span class="foption-txt">Más de $3.000.000</span></button>
+          <button class="foption" data-value="Todavía no lo tengo definido"><span>D</span><span class="foption-txt">Todavía no lo tengo definido</span></button>
         </div>
       </div>
     </section>
 
-    <!-- ===== Datos de contacto ===== -->
-
-    <!-- Paso 6 — Correo -->
-    <section class="fstep" data-step="email">
+    <!-- Datos de contacto -->
+    <section class="fstep" data-step="contacto">
       <div class="fstep-inner">
-        <p class="fstep-q">6 → ¿Cuál es tu correo electrónico?</p>
-        <input class="finput" type="email" name="email" placeholder="tucorreo@ejemplo.com" autocomplete="email" required />
+        <p class="kicker"><span class="kicker-dot"></span>Buenas noticias</p>
+        <h2 class="fstep-title">Sí podemos <em>trabajar contigo</em>.</h2>
+        <p class="fstep-sub">Déjanos tu nombre y tu número para agendar tu cita.</p>
+        <input class="finput" type="text" name="nombre" placeholder="Nombre completo" autocomplete="name" required />
+        <input class="finput" type="tel" name="whatsapp" placeholder="Celular · 300 123 4567" autocomplete="tel" required style="margin-top:0.9rem" />
+        <label class="fconsent">
+          <input type="checkbox" name="autorizacion" required />
+          <span>Autorizo a LB Ads a tratar mis datos y a escribirme por WhatsApp sobre esta solicitud, según su <a href="privacidad.html" target="_blank" rel="noopener">Política de tratamiento de datos</a>.</span>
+        </label>
         <div class="fstep-actions">
-          <button class="btn btn-primary" data-next>Continuar</button>
+          <button class="btn btn-primary" data-next>Terminar</button>
           <p class="fstep-hint">pulsa <kbd>Enter</kbd> ↵</p>
         </div>
       </div>
     </section>
 
-    <!-- Paso 7 — WhatsApp -->
-    <section class="fstep" data-step="whatsapp">
-      <div class="fstep-inner">
-        <p class="fstep-q">7 → ¿Cuál es tu número de WhatsApp?</p>
-        <input class="finput" type="tel" name="whatsapp" placeholder="+57 300 123 4567" autocomplete="tel" required />
-        <div class="fstep-actions">
-          <button class="btn btn-primary" data-next>Continuar</button>
-          <p class="fstep-hint">pulsa <kbd>Enter</kbd> ↵</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Paso final — Calendly -->
+    <!-- Paso final — redirige solo a Calendly -->
     <section class="fstep" data-step="final">
       <div class="fstep-inner">
-        <div class="fcheck" aria-hidden="true">
-          <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="2.5" pathLength="100" class="fcheck-circle"/><path d="M20 33l8 8 16-17" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="100" class="fcheck-tick"/></svg>
-        </div>
-        <h2 class="fstep-title">Último paso, <em data-final-name>listo</em>.</h2>
-        <p class="fstep-sub">Elige un horario y hablamos de tu negocio. La llamada es corta, directa y sin compromiso.</p>
-        <div class="fsummary" data-summary aria-label="Resumen de tus respuestas"></div>
-        <a class="btn btn-primary btn-lg" data-calendly href="#" target="_blank" rel="noopener">Agendar mi llamada con Luis</a>
-        <p class="fstep-hint">Se abre tu calendario de reservas (Calendly)</p>
+        <h2 class="fstep-title">Listo, <em data-final-name>gracias</em>.</h2>
+        <p class="fstep-sub">Te estamos redireccionando para que agendes tu cita con Luis.</p>
+        <a class="btn btn-primary btn-lg" data-calendly href="#">Agendar mi cita</a>
+        <p class="fstep-hint">Si no se abre solo, toca el botón.</p>
         <button class="fback-inline" type="button" data-back-inline>← Corregir mis respuestas</button>
-      </div>
-    </section>
-
-    <!-- Fuera del filtro — respondió «No» en la pregunta 5. Sin enlace a Calendly. -->
-    <section class="fstep" data-step="nofit">
-      <div class="fstep-inner">
-        <p class="kicker"><span class="kicker-dot"></span>Gracias por tu sinceridad</p>
-        <h2 class="fstep-title">Todavía no es el momento, <em data-nofit-name>por ahora</em>.</h2>
-        <p class="fstep-sub">Para que la estrategia funcione necesitamos una inversión mensual de entre $3.000.000 y $4.000.000 COP, entre nuestros servicios y la pauta. Con menos, no podríamos probar anuncios ni optimizar como tu negocio necesita, y no queremos prometerte resultados que no podemos cumplir.</p>
-        <p class="fstep-sub">Cuando cuentes con ese presupuesto, vuelve a aplicar. Mientras tanto, el diagnóstico gratuito te dice qué ajustar en tu negocio para estar listo.</p>
-        <div class="fstep-actions">
-          <a class="btn btn-primary" href="diagnostico.html">Hacer el diagnóstico gratis</a>
-          <a class="fstep-hint" href="./">Volver al inicio</a>
-        </div>
       </div>
     </section>
 
@@ -177,7 +105,7 @@
     <button class="funnel-back" data-back aria-label="Pregunta anterior" hidden>← Anterior</button>
   </main>
 
-  <script defer src="lib/manifest.js?v=20261108"></script>
-  <script defer src="funnel.js?v=20261108e"></script>
+  <script defer src="lib/manifest.js?v=20261231b"></script>
+  <script defer src="funnel.js?v=20261231c"></script>
 </body>
 </html>

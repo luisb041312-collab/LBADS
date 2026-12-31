@@ -694,6 +694,59 @@ strong { font-weight: 600; color: var(--cream); }
 .bento-tile--lg::after { background: linear-gradient(180deg, rgba(13, 10, 8, 0) 0%, rgba(13, 10, 8, 0.2) 45%, rgba(13, 10, 8, 0.95) 88%); }
 .bento-tile--lg h3 { font-size: clamp(1.6rem, 3.6vw, 2.3rem); }
 
+/* Nov 2026 — sistema de 4 etapas + Programa 90 días */
+.section-lead, .who-intro { color: var(--cream-2); font-size: 1.05rem; line-height: 1.6; max-width: 36rem; }
+.who-note { margin-top: 1.4rem; color: var(--mute); font-size: 0.92rem; line-height: 1.55; }
+.who-item { padding-block: 1.2rem; }
+.bento--4 .bento-tile { min-height: 360px; }
+.bento-tile--plain {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(196, 154, 91, 0.16) 0%, rgba(196, 154, 91, 0) 55%),
+    var(--bg-3);
+}
+.bento-tile--plain::after { display: none; }
+.program {
+  margin-top: 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--bg-2);
+  padding: clamp(1.5rem, 3vw, 2.2rem);
+  display: grid;
+  gap: 1.6rem;
+}
+.program-head { display: grid; gap: 0.7rem; }
+.program-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.35rem, 3vw, 1.9rem);
+  line-height: 1.2;
+  color: var(--cream);
+}
+.program-title em { font-style: italic; color: var(--gold); }
+.program-steps {
+  list-style: none; margin: 0; padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem;
+}
+.program-steps li {
+  display: grid; gap: 0.3rem;
+  padding: 0.9rem 1rem;
+  border-left: 2px solid var(--accent);
+  background: rgba(241, 234, 217, 0.03);
+  border-radius: 0 10px 10px 0;
+}
+.program-steps span { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+.program-steps b { font-weight: 500; color: var(--cream); font-size: 1rem; }
+.footer-legal a { color: var(--cream-2); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Formulario: autorización de datos */
+.fconsent { display: flex; gap: 0.75rem; align-items: flex-start; margin-top: 1.2rem; color: var(--cream-2); font-size: 0.9rem; line-height: 1.5; cursor: pointer; text-align: left; }
+.fconsent input { flex: none; width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); cursor: pointer; }
+.fconsent a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.fconsent.is-error { color: var(--accent); }
+.fstep-note b { color: var(--cream); font-weight: 500; }
+
 /* =============================================================
    13. Personal (No soy una agencia)
    ============================================================= */
@@ -1633,6 +1686,14 @@ strong { font-weight: 600; color: var(--cream); }
   }
   .bento-tile { min-height: 0; }
   .bento-tile--lg { grid-row: 1 / 3; min-height: 640px; }
+  .bento.bento--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
+  .bento--4 .bento-tile { min-height: 380px; }
+  .program { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr); align-items: center; }
+  .program-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 540px) and (max-width: 959px) {
+  .bento.bento--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .program-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* =============================================================

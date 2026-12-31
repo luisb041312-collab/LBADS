@@ -12,11 +12,11 @@
   const state = {
     idx: 0,
     history: [], // pasos visitados, para que «Anterior» vuelva al paso real
-    answers: {} // nombre, tipo, etapa, responde, presupuesto, email, whatsapp
+    answers: {} // negocio, problema, presupuesto, nombre, whatsapp, autorizacion
   };
 
-  // Pasos que no son preguntas (no cuentan en «1 / 7» ni en la barra)
-  const NON_QUESTIONS = ["intro", "final", "nofit"];
+  // Pasos que no son preguntas (no cuentan en «1 / 3»)
+  const NON_QUESTIONS = ["contacto", "final"];
 
   let steps = [];
   let progressBar, counter, backBtn;
@@ -35,21 +35,16 @@
     if (progressBar) {
       let pct = 0;
       const id = currentStep().dataset.step;
-      if (id === "final" || id === "nofit") pct = 100;
+      if (id === "contacto" || id === "final") pct = 100;
       else if (qIndex >= 0) pct = Math.round((qIndex / total) * 100);
       progressBar.style.width = pct + "%";
     }
     if (counter) {
       counter.textContent = qIndex >= 0 ? (qIndex + 1) + " / " + total : "";
     }
-    // En «nofit» no hay vuelta atrás: quien no cumple el filtro no puede cambiar la respuesta y agendar
     // En «final» el «Anterior» va dentro del paso (data-back-inline) para no tapar el texto
     const cur = currentStep().dataset.step;
-    if (backBtn) backBtn.hidden = state.idx === 0 || cur === "nofit" || cur === "final";
-  }
-
-  function stepIndex(id) {
-    return steps.findIndex(s => s.dataset.step === id);
+    if (backBtn) backBtn.hidden = state.idx === 0 || cur === "final";
   }
 
   function goTo(newIdx, isBack) {
@@ -66,7 +61,6 @@
     updateChrome();
 
     if (to.dataset.step === "final") renderFinal();
-    if (to.dataset.step === "nofit") renderNofit();
 
     // Focus the first input of the new step (slight delay for the transition)
     setTimeout(() => {
@@ -76,7 +70,6 @@
   }
 
   function validateAndStore(step) {
-    const id = step.dataset.step;
     const inputs = $$(".finput", step);
     for (const input of inputs) {
       const value = input.value.trim();
@@ -94,72 +87,69 @@
       }
       if (input.name) state.answers[input.name] = value;
     }
-    void id;
+    // Autorización de datos (Ley 1581 de 2012): casilla obligatoria antes de enviar
+    for (const box of $$('input[type="checkbox"][required]', step)) {
+      if (!box.checked) {
+        const label = box.closest(".fconsent");
+        if (label) {
+          label.classList.add("is-error");
+          box.addEventListener("change", () => label.classList.remove("is-error"), { once: true });
+        }
+        box.focus();
+        return false;
+      }
+      if (box.name) state.answers[box.name] = "Sí";
+    }
     return true;
   }
 
   function next() {
-    const step = currentStep();
-    // En «tipo» solo se avanza con «Continuar» cuando eligió «Otro»
-    if (step.dataset.step === "tipo" && !state.answers.tipo) return;
-    if (!validateAndStore(step)) return;
-    if (step.dataset.step === "tipo" && state.otherSelected) {
-      state.answers.tipo = "Otro: " + state.answers.tipo_otro;
-    }
+    if (!validateAndStore(currentStep())) return;
     goTo(state.idx + 1);
   }
 
-  function renderNofit() {
-    const a = state.answers;
-    const nameEl = $("[data-nofit-name]");
-    if (nameEl && a.nombre) nameEl.textContent = a.nombre.split(" ")[0];
-    // Quitar cualquier enlace de agenda ya generado
-    const link = $("[data-calendly]");
-    if (link) link.removeAttribute("href");
+  // Guarda el contacto en la hoja de Google antes de salir de la página.
+  // Sin brand.registro (la dirección del Apps Script) no envía nada.
+  function guardar(a) {
+    if (!brand.registro) return;
+    const datos = JSON.stringify({
+      nombre: a.nombre, whatsapp: a.whatsapp, negocio: a.negocio,
+      problema: a.problema, presupuesto: a.presupuesto,
+      origen: location.search.slice(1)
+    });
+    // sendBeacon termina el envío aunque la página ya esté saliendo hacia Calendly
+    if (!(navigator.sendBeacon && navigator.sendBeacon(brand.registro, datos))) {
+      fetch(brand.registro, { method: "POST", mode: "no-cors", keepalive: true, body: datos }).catch(() => {});
+    }
   }
 
   function renderFinal() {
-    // Defensa: sin «Sí» en la pregunta 5 no hay enlace de agenda
-    if (state.rejected) { goTo(stepIndex("nofit")); return; }
-
     const a = state.answers;
     const nameEl = $("[data-final-name]");
     if (nameEl && a.nombre) nameEl.textContent = a.nombre.split(" ")[0];
 
-    const summary = $("[data-summary]");
-    if (summary) {
-      const rows = [
-        ["Tipo de negocio", a.tipo],
-        ["Etapa", a.etapa],
-        ["Quién atiende", a.responde],
-        ["Presupuesto mensual", a.presupuesto]
-      ].filter(r => r[1]);
-      summary.innerHTML = rows.map(r =>
-        "<div><strong>" + escHTML(r[0]) + ":</strong> " + escHTML(r[1]) + "</div>"
-      ).join("");
-    }
+    const params = new URLSearchParams();
+    if (a.nombre) params.set("name", a.nombre);
+    // a1 rellena la primera pregunta propia del evento de Calendly (hay que crearla)
+    const resumen = [
+      a.negocio && "Negocio: " + a.negocio,
+      a.problema && "Problema: " + a.problema,
+      a.presupuesto && "Publicidad al mes: " + a.presupuesto,
+      a.whatsapp && "Celular: " + a.whatsapp
+    ].filter(Boolean).join(" | ");
+    if (resumen) params.set("a1", resumen);
+    const base = brand.calendly || "https://calendly.com/";
+    const url = base + (base.includes("?") ? "&" : "?") + params.toString();
 
     const link = $("[data-calendly]");
-    if (link) {
-      const base = brand.calendly || "https://calendly.com/";
-      const params = new URLSearchParams();
-      if (a.nombre) params.set("name", a.nombre);
-      if (a.email) params.set("email", a.email);
-      // a1 prefills the first custom question of the Calendly event (if it exists)
-      const resumen = [
-        a.tipo && "Tipo: " + a.tipo,
-        a.etapa && "Etapa: " + a.etapa,
-        a.responde && "Quién atiende: " + a.responde,
-        a.presupuesto && "Presupuesto $3-4M/mes: " + a.presupuesto,
-        a.whatsapp && "WhatsApp: " + a.whatsapp
-      ].filter(Boolean).join(" | ");
-      if (resumen) params.set("a1", resumen);
-      link.href = base + (base.includes("?") ? "&" : "?") + params.toString();
-    }
-  }
+    if (link) link.href = url;
 
-  const escHTML = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c =>
-    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    guardar(a);
+    // Misma pestaña: una ventana nueva la bloquearía el navegador de Instagram
+    setTimeout(() => {
+      if (currentStep().dataset.step === "final") location.assign(url);
+    }, 1800);
+  }
 
   function initSteps() {
     const funnel = $("[data-funnel]");
@@ -180,33 +170,9 @@
           opt.classList.add("is-selected");
           state.answers[step.dataset.step] = opt.dataset.value || opt.textContent.trim();
 
-          // «Otro tipo de negocio»: no avanza, pide escribir de qué es el negocio (obligatorio)
-          const otherBox = $("[data-other-box]", step);
-          if (otherBox) {
-            const otherInput = $(".finput", otherBox);
-            const isOther = opt.hasAttribute("data-other");
-            state.otherSelected = isOther;
-            otherBox.hidden = !isOther;
-            otherInput.required = isOther;
-            if (isOther) {
-              setTimeout(() => {
-                otherInput.focus({ preventScroll: true });
-                // En celular el botón fijo «Anterior» taparía «Continuar»: centramos el campo
-                const actions = $('.fstep-actions', otherBox);
-                if (actions) actions.scrollIntoView({ behavior: 'smooth', block: 'center' });
-              }, 50);
-              return;
-            }
-            otherInput.value = "";
-            delete state.answers.tipo_otro;
-          }
-
-          // Filtro: una opción con data-reject termina el formulario sin agenda
-          const reject = opt.hasAttribute("data-reject");
-          if (step.dataset.step === "presupuesto") state.rejected = reject;
           setTimeout(() => {
             if (currentStep() !== step) return;
-            goTo(reject ? stepIndex("nofit") : state.idx + 1);
+            goTo(state.idx + 1);
           }, 320);
         });
       });
@@ -214,22 +180,21 @@
 
     // Back
     const goBack = () => {
-      if (currentStep().dataset.step === "nofit") return;
       const prev = state.history.length ? state.history.pop() : state.idx - 1;
       goTo(prev, true);
     };
     if (backBtn) backBtn.addEventListener("click", goBack);
     $$("[data-back-inline]").forEach(b => b.addEventListener("click", goBack));
 
-    // Enter advances (except on the final step, where the CTA is a link)
+    // Enter avanza (menos en el paso final, donde el botón es un enlace)
     document.addEventListener("keydown", e => {
       if (e.key !== "Enter") return;
       const step = currentStep();
-      if (step.dataset.step === "final" || step.dataset.step === "nofit") return;
+      if (step.dataset.step === "final") return;
       // Enter sobre una opción = elegirla (antes saltaba la pregunta sin guardar respuesta)
       const opt = e.target.closest && e.target.closest(".foption");
       if (opt) { e.preventDefault(); opt.click(); return; }
-      // En pasos con opciones, Enter solo avanza desde un campo de texto (p. ej. «Otro»)
+      // En pasos con opciones, Enter solo avanza desde un campo de texto
       if ($$(".foption", step).length && !(e.target.closest && e.target.closest(".finput"))) return;
       e.preventDefault();
       next();

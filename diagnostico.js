@@ -25,7 +25,7 @@
 
   const CONSEJOS = {
     oferta: "Define una oferta principal: un solo servicio, con precio y resultado claros. Los anuncios amplifican lo que ya vende; si la oferta es difusa, amplifican la confusión.",
-    inversion: "Ajusta el presupuesto o el plazo. Por debajo de cierto umbral Meta no reúne datos suficientes para optimizar, y la campaña nunca sale de la fase de aprendizaje.",
+    inversion: "Ajusta el presupuesto o el plazo. Con muy poco presupuesto Meta no reúne datos suficientes para optimizar, y un sistema necesita al menos 60 días para probarse y ajustarse.",
     proceso: "Ordena la atención de los interesados: quién responde y en cuánto tiempo. Un mensaje contestado al día siguiente vale la mitad que uno contestado en minutos.",
     presencia: "Trabaja tu perfil antes de invertir. Quien ve tu anuncio te va a buscar, y si encuentra un perfil vacío o desactualizado, la duda mata la venta.",
     potencial: "Aclara tu objetivo y tu capacidad real: cuántos clientes al mes quieres y si podrías atenderlos. Sin ese número no hay forma de saber si la campaña funciona."
@@ -154,7 +154,7 @@
   function nivel(score) {
     if (score >= 85) return {
       titulo: "Excelente potencial de crecimiento",
-      texto: "Tu negocio reúne las condiciones para escalar con anuncios. La oferta, el presupuesto y el proceso ya juegan a tu favor: lo que falta es ejecutar bien."
+      texto: "Tu negocio reúne las condiciones para crecer con publicidad. La oferta, la inversión y el proceso ya juegan a tu favor: lo que falta es conectarlos bien."
     };
     if (score >= 70) return {
       titulo: "Buen potencial de crecimiento",
@@ -165,8 +165,8 @@
       texto: "Hay una oportunidad real, pero conviene resolver los factores más bajos antes de invertir fuerte. Si no, el presupuesto se va sin dejar resultados."
     };
     return {
-      titulo: "Aún no es el momento de escalar",
-      texto: "Invertir hoy sería quemar presupuesto. Primero hay que construir las bases: sin ellas, los anuncios solo aceleran el problema."
+      titulo: "Primero hay bases por ordenar",
+      texto: "Antes de invertir fuerte conviene ordenar lo básico: tu oferta, tu perfil y la atención. Con eso claro, los anuncios rinden más."
     };
   }
 
@@ -214,7 +214,7 @@
       if (!flojos.length) {
         recs.innerHTML = '<li class="dg-rec"><div>' +
           '<span class="dg-rec-name">Tienes las bases cubiertas</span>' +
-          '<p class="dg-rec-txt">Los cinco factores están en verde. El siguiente paso ya no es corregir nada, sino construir la campaña con una estructura que permita escalar sin perder rentabilidad.</p>' +
+          '<p class="dg-rec-txt">Los cinco factores están en verde. El siguiente paso ya no es corregir nada, sino construir el sistema completo —campañas, calificación, automatización y medición— para escalar sin perder rentabilidad.</p>' +
           '</div></li>';
       } else {
         recs.innerHTML = flojos.map(p =>
